@@ -68,6 +68,20 @@ const mobileCookie = (cookie) => {
   return obj
 }
 
+async function getSongNames(cookie, ids) {
+  const nameMap = new Map()
+  const chunks = []
+  for (let i = 0; i < ids.length; i += 200) chunks.push(ids.slice(i, i + 200))
+  for (const c of chunks) {
+    const res = await withLimit(
+      () => Api.song_detail({ cookie, ids: c.join(',') }),
+      `song_detail`,
+    )
+    for (const s of res.body?.songs ?? []) nameMap.set(String(s.id), `${s.ar?.[0]?.name ?? ''} - ${s.name}`)
+  }
+  return nameMap
+}
+
 async function getSongIds({ cookie, playlist, idsFile }) {
   if (idsFile) {
     const text = await fs.readFile(idsFile, 'utf8')
@@ -160,21 +174,22 @@ if (!cookieFile) {
 const cookie = await readCookie(cookieFile)
 const allIds = await getSongIds({ cookie, playlist, idsFile })
 const ids = allIds.slice(0, limit)
+const nameMap = await getSongNames(cookie, ids)
 
 console.log(`\n# 音质 A/B：共 ${allIds.length} 首，取前 ${ids.length} 首对比\n`)
 
 const rows = await mapLimit(ids, async (id) => {
   const info = await probe(cookie, id)
-  return { id, ...info }
+  return { id, name: nameMap.get(id) ?? id, ...info }
 }, concurrency)
 
 // 表头
-const header = ['#', 'id', ...METHODS].join('\t')
+const header = ['#', '歌曲', ...METHODS].join('\t')
 console.log(header)
 console.log('-'.repeat(Math.max(60, header.length)))
 
 for (const [i, r] of rows.entries()) {
-  console.log([i + 1, r.id, r.a, r.b, r.c, r.d].join('\t'))
+  console.log([i + 1, r.name, r.a, r.b, r.c, r.d].join('\t'))
 }
 
 // 汇总：每种方法拿到 jymaster 的数量
