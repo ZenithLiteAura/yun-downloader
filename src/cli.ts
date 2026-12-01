@@ -44,7 +44,7 @@ if (process.argv.some((s) => s.match(/(dj)?radio/))) {
 const config = rcFactory('yun', {
   'concurrency': 5,
   'format': DEFAULT_FORMAT,
-  'quality': 999,
+  'quality': 'jymaster',
   'retry-timeout': 3, // 3 mins
   'retry-times': 3, // 3 times
   'skip': true,
@@ -89,10 +89,9 @@ yargs(hideBin(process.argv))
           },
 
           quality: {
-            desc: '音质, 默认 999k 即最大码率, 可选 128/192/320',
-            type: 'number',
-            default: 999,
-            choices: [128, 192, 320, 999],
+            desc: '音质档位, 可选 jymaster/hires/lossless/exhigh/higher/standard 或数字 128/192/320/999',
+            type: 'string',
+            default: 'jymaster',
           },
 
           retryTimeout: {
@@ -163,7 +162,7 @@ type ExpectedArgv = {
   url: string
   concurrency: number
   format: string
-  quality: number
+  quality: string
   retryTimeout: number
   retryTimes: number
   skip: boolean
@@ -208,7 +207,7 @@ async function defaultCommandAction(options: ExpectedArgv) {
   table.push(
     ['concurrency', concurrency, '同时下载数量'],
     ['format', format, '文件名模版'],
-    ['quality', quality, '音质(kbps)'],
+    ['quality', quality, '音质档位'],
     ['retry-timeout', retryTimeout, '下载超时(分)'],
     ['retry-times', retryTimes, '下载重试(次)'],
     ['skip', skipExists, '跳过已下载正常文件'],
@@ -221,7 +220,6 @@ async function defaultCommandAction(options: ExpectedArgv) {
   console.log(`${table.toString()}\n`)
 
   // process argv
-  quality *= 1000
   retryTimeout = ms(`${retryTimeout}m`)
   readCookie(cookie)
 

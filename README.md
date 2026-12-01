@@ -52,7 +52,7 @@ Usage: yun <url> [options]
   -v, --version       显示版本号                                          [布尔]
   -c, --concurrency   同时下载数量                                        [数字]
   -f, --format        文件格式                                          [字符串]
-  -q, --quality       音质                                                [数字]
+  -q, --quality       音质档位(jymaster/hires/lossless/...)       [字符串] [默认值: "jymaster"]
   -s, --skip          对于已存在文件且大小合适则跳过                      [布尔]
   -p, --progress      是否显示进度条                                      [布尔]
   -l, --lyric         下载歌词(.lrc)                           [布尔] [默认值: false]
@@ -106,11 +106,20 @@ Usage: yun <url> [options]
 
 ### `-q, --quality` 自定义下载音质
 
-| 取值 | 含义       | 备注 |
-| ---- | ---------- | ---- |
-| 128  | 128kbits/s |      |
-| 192  | 192kbits/s |      |
-| 320  | 320kbits/s | 默认 |
+档位名（默认 `jymaster`）或旧数字（兼容）：
+
+| 取值 | 含义 |
+| ---- | ---- |
+| `jymaster` | 超清母带（最高可用音质，默认） |
+| `hires` | Hi-Res 无损 |
+| `lossless` | 无损 |
+| `exhigh` / `higher` | 极高 / 较高 |
+| `standard` | 标准 |
+| `128` / `192` / `320` / `999` | 旧版数字参数，内部映射到档位（999 → jymaster） |
+
+- 请求 `jymaster` 但服务端降档时，会逐首重试并尝试下载接口兜底
+- 高档位请求带移动端客户端参数（`os=android`），与官方 App 一致
+- 并非所有歌曲都有母带文件，接口会自动降级到该曲最高可用档，不会报错
 
 ### `-s, --skip` 是否跳过下载
 

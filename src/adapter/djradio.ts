@@ -31,7 +31,7 @@ export class DjradioAdapter extends BaseAdapter {
     return this.radio?.picUrl
   }
 
-  override async getSongs(quality: number): Promise<ProgramSong[]> {
+  override async getSongs(quality: string): Promise<ProgramSong[]> {
     await this.fetchAllPrograms()
     const allPrograms = this.programs!
     const mainSongs = allPrograms.map((x) => x.mainSong)

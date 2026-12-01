@@ -28,7 +28,7 @@ export abstract class BaseAdapter {
   /**
    * get songs
    */
-  abstract getSongs(quality: number): Promise<Song[]>
+  abstract getSongs(quality: string): Promise<Song[]>
 
   /**
    * get songs detail
@@ -81,7 +81,7 @@ export abstract class BaseAdapter {
     })
   }
 
-  async filterSongs<T extends { id: number }>(songDatas: T[], quality: number) {
+  async filterSongs<T extends { id: number }>(songDatas: T[], quality: string) {
     type WithOptionalPlayUrlInfo = T & { playUrlInfo?: SongPlayUrlInfo }
 
     // 获取下载链接

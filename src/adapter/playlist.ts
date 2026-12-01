@@ -1,6 +1,6 @@
 import { playlistDetail, songDetail } from '$api'
-import type { Playlist } from '$define'
 import { BaseAdapter } from './base'
+import type { Playlist } from '$define'
 
 export class PlaylistAdapter extends BaseAdapter {
   private playlist: Playlist | undefined
@@ -25,7 +25,7 @@ export class PlaylistAdapter extends BaseAdapter {
     const songDatas = await songDetail(trackIds)
     return songDatas
   }
-  override async getSongs(quality: number) {
+  override async getSongs(quality: string) {
     const songDatas = await this.getSongDatas()
     const { all } = await this.filterSongs(songDatas, quality)
     const songs = this.getSongsFromData(all)
