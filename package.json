@@ -39,6 +39,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test-cover": "vitest run --coverage",
+    "quality-ab": "node scripts/quality-ab.mjs",
     "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
