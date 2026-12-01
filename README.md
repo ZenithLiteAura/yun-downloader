@@ -120,6 +120,7 @@ Usage: yun <url> [options]
 - 请求 `jymaster` 但服务端降档时，会逐首重试并尝试下载接口兜底
 - 高档位请求带移动端客户端参数（`os=android`），与官方 App 一致
 - 并非所有歌曲都有母带文件，接口会自动降级到该曲最高可用档，不会报错
+- 排查音质问题可用 `node scripts/quality-ab.mjs --cookie yun.cookie.txt --playlist 歌单ID`，对比四种请求方式的返回档位
 
 ### `-s, --skip` 是否跳过下载
 

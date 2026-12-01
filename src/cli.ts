@@ -15,11 +15,12 @@ import updateNotifier from 'update-notifier'
 import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
 import { z } from 'zod'
+import { normalizeLevel } from '$api'
 import { DEFAULT_COOKIE_FILE, readCookie } from '$auth/cookie'
 import { baseDebug } from '$common'
 import { downloadSong, getAdapter, getFileName } from './index'
 import type { PackageJson } from 'type-fest'
-import type { SongValid } from '$define'
+import type { Song, SongPlayUrlInfo, SongValid } from '$define'
 
 z.config(z.locales.zhCN())
 
@@ -245,6 +246,20 @@ async function defaultCommandAction(options: ExpectedArgv) {
 
   const songs = await adapter.getSongs(quality)
   debug('songs : %j', songs)
+
+  const requestedLevel = normalizeLevel(quality)
+  const downgraded = songs.filter((x) => {
+    const info = (x as Song & { playUrlInfo?: SongPlayUrlInfo }).playUrlInfo
+    return info?.url && info.level && info.level !== requestedLevel
+  })
+  if (downgraded.length) {
+    console.log(`${logSymbols.warning} [音质] 请求 ${requestedLevel}，${downgraded.length} 首实际返回更低档:`)
+    for (const s of downgraded.slice(0, 30)) {
+      const info = (s as Song & { playUrlInfo?: SongPlayUrlInfo }).playUrlInfo
+      console.log(`  ${s.singer} - ${s.songName}: ${info?.level}`)
+    }
+    if (downgraded.length > 30) console.log(`  ... 还有 ${downgraded.length - 30} 首`)
+  }
 
   const removed = songs.filter((x) => !x.url)
   const keeped = songs.filter((x) => x.url) as SongValid[]
