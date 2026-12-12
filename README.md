@@ -2,7 +2,7 @@
 
 网易云音乐 歌单 / 专辑 / 电台 下载器
 
-> 个人使用的网易云下载器：最高可用音质 + `-l/--lyric` 歌词下载
+> 个人使用的网易云下载器：**超清母带（jymaster）最高可用音质** + `-l/--lyric` 歌词下载
 > （原词/译文按时间轴交错，首行作者标签 `[by:ZenithLiteAura]`）。
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -11,12 +11,14 @@
 ## 特性
 
 - [x] 支持歌单 / 专辑 / 电台
-- [x] 音质选择
+- [x] **音质档位选择**：`jymaster`(超清母带 192kHz/24bit) / `hires` / `lossless` / `exhigh` / `higher` / `standard`
+- [x] 母带被降档时自动逐首重试 + 下载接口兜底
 - [x] 下载歌词, 原词/翻译按时间轴交错 (见 `-l, --lyric`)
 - [x] 下载超时 / 重试
 - [x] 再次下载默认跳过已下载部分, 使用 `content-length` 匹配
 - [x] 自定义文件名
 - [x] 下载进度显示
+- [x] 附赠音质排查脚本：`scripts/quality-ab.mjs`（四种请求方式对照）、`scripts/quality-scan.mjs`（本地曲库 vs 官方最高音质导出 CSV）
 
 ## 注意
 
